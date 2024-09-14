@@ -37,64 +37,64 @@ This is the main composer endpoint which will be the first endpoint composer wil
 
 This endpoint lists all versions of a given package. `%package%` will be replaced with something like `psr/log` or `monolog/monolog` where the first part is normally refered as vendor and the secound part of the string as package.
 
-  {
-    "minified": "composer/2.0",
-    "packages": {
-      "psr/log": [
-        {
-          "name": "psr/log",
-          "description": "Common interface for logging libraries",
-          "keywords": [
-            "log",
-            "psr",
-            "psr-3"
-          ],
-          "homepage": "https://github.com/php-fig/log",
-          "version": "3.0.2",
-          "version_normalized": "3.0.2.0",
-          "license": [
-            "MIT"
-          ],
-          "authors": [
-            {
-              "name": "PHP-FIG",
-              "homepage": "https://www.php-fig.org/"
+    {
+      "minified": "composer/2.0",
+      "packages": {
+        "psr/log": [
+          {
+            "name": "psr/log",
+            "description": "Common interface for logging libraries",
+            "keywords": [
+              "log",
+              "psr",
+              "psr-3"
+            ],
+            "homepage": "https://github.com/php-fig/log",
+            "version": "3.0.2",
+            "version_normalized": "3.0.2.0",
+            "license": [
+              "MIT"
+            ],
+            "authors": [
+              {
+                "name": "PHP-FIG",
+                "homepage": "https://www.php-fig.org/"
+              }
+            ],
+            "source": {
+              "url": "https://github.com/php-fig/log.git",
+              "type": "git",
+              "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3"
+            },
+            "dist": {
+              "url": "https://api.github.com/repos/php-fig/log/zipball/f16e1d5863e37f8d8c2a01719f5b34baa2b714d3",
+              "type": "zip",
+              "shasum": "",
+              "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3"
+            },
+            "type": "library",
+            "support": {
+              "source": "https://github.com/php-fig/log/tree/3.0.2"
+            },
+            "funding": [],
+            "time": "2024-09-11T13:17:53+00:00",
+            "autoload": {
+              "psr-4": {
+                "Psr\\Log\\": "src"
+              }
+            },
+            "extra": {
+              "branch-alias": {
+                "dev-master": "3.x-dev"
+              }
+            },
+            "require": {
+              "php": ">=8.0.0"
             }
-          ],
-          "source": {
-            "url": "https://github.com/php-fig/log.git",
-            "type": "git",
-            "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3"
-          },
-          "dist": {
-            "url": "https://api.github.com/repos/php-fig/log/zipball/f16e1d5863e37f8d8c2a01719f5b34baa2b714d3",
-            "type": "zip",
-            "shasum": "",
-            "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3"
-          },
-          "type": "library",
-          "support": {
-            "source": "https://github.com/php-fig/log/tree/3.0.2"
-          },
-          "funding": [],
-          "time": "2024-09-11T13:17:53+00:00",
-          "autoload": {
-            "psr-4": {
-              "Psr\\Log\\": "src"
-            }
-          },
-          "extra": {
-            "branch-alias": {
-              "dev-master": "3.x-dev"
-            }
-          },
-          "require": {
-            "php": ">=8.0.0"
           }
-        }
-      ]
+        ]
+      }
     }
-  }
 
 * `packages: { "psr/log": [$object, $object]}` => each `$object` will be [composer.json](https://github.com/php-fig/log/blob/master/composer.json) of the tagged version of the selected composer package.
 
