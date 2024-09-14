@@ -20,9 +20,9 @@ This documentation only mentions the endpoints and elements used by composer ver
 
 We include `packagist.org` as url if the api etc. requires it.
 
-## Main repository endpoint
+## /packages.json
 
-`/packages.json`
+This is the main composer endpoint which will be the first endpoint composer will access to retrieve information about other endpoints composer needs to call to do it's job.
 
     {
       "packages": [],
@@ -32,3 +32,70 @@ We include `packagist.org` as url if the api etc. requires it.
 
 * `metadata-url` => Relative path (probably also url) where composer can download package information. [Code reference](https://github.com/composer/composer/blob/e4038e5e3bffe22cb815dc1663ea76be96d4222e/src/Composer/Repository/ComposerRepository.php#L1234)
 * `search` => Url to the search endpoint which includes placeholder to pass the search term. `composer search $term` will use this endpoint. [Code reference](https://github.com/composer/composer/blob/e4038e5e3bffe22cb815dc1663ea76be96d4222e/src/Composer/Repository/ComposerRepository.php#L556)
+
+## Metadata Url (e.g. /p2/%package%.json)
+
+This endpoint lists all versions of a given package. `%package%` will be replaced with something like `psr/log` or `monolog/monolog` where the first part is normally refered as vendor and the secound part of the string as package.
+
+  {
+    "minified": "composer/2.0",
+    "packages": {
+      "psr/log": [
+        {
+          "name": "psr/log",
+          "description": "Common interface for logging libraries",
+          "keywords": [
+            "log",
+            "psr",
+            "psr-3"
+          ],
+          "homepage": "https://github.com/php-fig/log",
+          "version": "3.0.2",
+          "version_normalized": "3.0.2.0",
+          "license": [
+            "MIT"
+          ],
+          "authors": [
+            {
+              "name": "PHP-FIG",
+              "homepage": "https://www.php-fig.org/"
+            }
+          ],
+          "source": {
+            "url": "https://github.com/php-fig/log.git",
+            "type": "git",
+            "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3"
+          },
+          "dist": {
+            "url": "https://api.github.com/repos/php-fig/log/zipball/f16e1d5863e37f8d8c2a01719f5b34baa2b714d3",
+            "type": "zip",
+            "shasum": "",
+            "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3"
+          },
+          "type": "library",
+          "support": {
+            "source": "https://github.com/php-fig/log/tree/3.0.2"
+          },
+          "funding": [],
+          "time": "2024-09-11T13:17:53+00:00",
+          "autoload": {
+            "psr-4": {
+              "Psr\\Log\\": "src"
+            }
+          },
+          "extra": {
+            "branch-alias": {
+              "dev-master": "3.x-dev"
+            }
+          },
+          "require": {
+            "php": ">=8.0.0"
+          }
+        }
+      ]
+    }
+  }
+
+* `packages: { "psr/log": [$object, $object]}` => each `$object` will be [composer.json](https://github.com/php-fig/log/blob/master/composer.json) of the tagged version of the selected composer package.
+
+
