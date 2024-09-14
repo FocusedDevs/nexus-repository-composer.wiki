@@ -33,7 +33,7 @@ This is the main composer endpoint which will be the first endpoint composer wil
 * `metadata-url` => Relative path (probably also url) where composer can download package information. [Code reference](https://github.com/composer/composer/blob/e4038e5e3bffe22cb815dc1663ea76be96d4222e/src/Composer/Repository/ComposerRepository.php#L1234)
 * `search` => Url to the search endpoint which includes placeholder to pass the search term. `composer search $term` will use this endpoint. [Code reference](https://github.com/composer/composer/blob/e4038e5e3bffe22cb815dc1663ea76be96d4222e/src/Composer/Repository/ComposerRepository.php#L556)
 
-## Metadata Url (e.g. /p2/%package%.json)
+## /p2/%package%.json
 
 This endpoint lists all versions of a given package. `%package%` will be replaced with something like `psr/log` or `monolog/monolog` where the first part is normally refered as vendor and the secound part of the string as package.
 
