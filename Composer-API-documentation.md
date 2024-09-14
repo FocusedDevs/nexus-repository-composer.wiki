@@ -35,7 +35,11 @@ This is the main composer endpoint which will be the first endpoint composer wil
 
 ## /p2/%package%.json
 
-This endpoint lists all versions of a given package. `%package%` will be replaced with something like `psr/log` or `monolog/monolog` where the first part is normally refered as vendor and the secound part of the string as package.
+This endpoint lists all versions of a given package. 
+
+### Parameter
+
+* `%package%` => Combination of vendor and package name. E.g. `psr/log`, `monolog/monolog`, `symfony/yaml`
 
     {
       "minified": "composer/2.0",
@@ -98,4 +102,24 @@ This endpoint lists all versions of a given package. `%package%` will be replace
 
 * `packages: { "psr/log": [$object, $object]}` => each `$object` will be [composer.json](https://github.com/php-fig/log/blob/master/composer.json) of the tagged version of the selected composer package.
 
+## /search.json?q=%query%&type=%type%
 
+This endpoint returns a list of found packages matching the given search options.
+
+### Parameter
+
+* `%query%` => Search term to find packages. Composer will urlencode the given term (`composer search $term`)
+* `%type%` => Type of the package which should be found. [Officially supported types.](https://getcomposer.org/doc/04-schema.md#type) Can be empty which should default to type `library`.
+
+    {
+      "results": [
+        {
+          "name": "monolog/monolog",
+          "description": "Sends your logs to files, sockets, inboxes, databases and various web services",
+          "url": "https://packagist.org/packages/monolog/monolog",
+          "repository": "https://github.com/Seldaek/monolog",
+          "downloads": 716941496,
+          "favers": 21770
+        }
+      ]
+    }
